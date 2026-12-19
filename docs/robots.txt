@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://d27632237-code.github.io/AccessLens/sitemap.xml
