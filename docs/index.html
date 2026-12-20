@@ -3,82 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AccessLens — Screen-Reader &amp; WCAG Website Accessibility Auditor for Windows</title>
-  <meta name="description" content="AccessLens is a standalone Windows WCAG and NVDA screen-reader accessibility auditor. Preview what NVDA hears, copy HTML fix snippets, and export client reports." />
-  <meta name="keywords" content="AccessLens, WCAG auditor, NVDA accessibility checker, screen reader testing tool, Windows accessibility scanner, a11y" />
-  <meta property="og:title" content="AccessLens — Screen-Reader &amp; WCAG Accessibility Auditor" />
-  <meta property="og:description" content="Standalone Windows WCAG auditor built by an NVDA user. 7-day free trial, zero installation required." />
+  <title>AccessLens by AudioRealm — Screen-Reader &amp; WCAG Accessibility Auditor</title>
+  <meta name="description" content="AccessLens by AudioRealm is a standalone Windows WCAG and NVDA screen-reader accessibility auditor. Preview what NVDA hears, copy HTML fix snippets, and export client reports." />
+  <meta name="keywords" content="AccessLens, AudioRealm, WCAG auditor, NVDA accessibility checker, screen reader testing tool, Windows accessibility scanner, a11y" />
+  <meta property="og:title" content="AccessLens by AudioRealm — WCAG &amp; NVDA Accessibility Auditor" />
+  <meta property="og:description" content="Standalone Windows WCAG auditor built for NVDA and web QA teams. 7-day free trial, zero installation required." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://d27632237-code.github.io/AccessLens/" />
-  <link rel="canonical" href="https://d27632237-code.github.io/AccessLens/" />
+  <meta property="og:url" content="https://audiorealm.github.io/AccessLens/" />
+  <link rel="canonical" href="https://audiorealm.github.io/AccessLens/" />
   <style>
-    :root {
-      --bg: #0b1220;
-      --card: #131c31;
-      --text: #f3f6fc;
-      --muted: #b8c4db;
-      --accent: #38bdf8;
-      --accent-dark: #0369a1;
-      --green: #22c55e;
-      --border: #26344f;
-    }
+    :root { --bg:#0b1220; --card:#131c31; --text:#f3f6fc; --muted:#b8c4db; --accent:#38bdf8; --green:#22c55e; --border:#26344f; }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 0;
-      background: var(--accent);
-      color: #04101d;
-      padding: 10px 16px;
-      font-weight: 700;
-      z-index: 1000;
-    }
-    .skip-link:focus { left: 12px; top: 12px; }
-    a { color: var(--accent); }
-    a:focus, button:focus { outline: 3px solid #fde047; outline-offset: 2px; }
-    .container { max-width: 960px; margin: 0 auto; padding: 24px 18px; }
-    header { border-bottom: 1px solid var(--border); padding: 14px 0; }
-    nav { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
-    .brand { font-size: 1.35rem; font-weight: 800; color: var(--text); text-decoration: none; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 16px; list-style: none; margin: 0; padding: 0; }
-    .hero { padding: 42px 0 28px; }
-    h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 14px; }
-    .lead { font-size: 1.12rem; color: var(--muted); max-width: 760px; margin-bottom: 24px; }
-    .cta-group { display: flex; flex-wrap: wrap; gap: 14px; margin: 22px 0; }
-    .btn-primary {
-      display: inline-block;
-      background: var(--accent);
-      color: #04101d;
-      padding: 14px 24px;
-      border-radius: 8px;
-      font-weight: 800;
-      text-decoration: none;
-    }
-    .btn-secondary {
-      display: inline-block;
-      background: var(--card);
-      color: var(--text);
-      border: 2px solid var(--accent);
-      padding: 12px 22px;
-      border-radius: 8px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 26px 0; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
-    .card h2, .card h3 { margin-top: 0; color: var(--accent); }
-    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); margin: 18px 0; }
-    th, td { padding: 12px 14px; border: 1px solid var(--border); text-align: left; }
-    th { background: #17243d; color: var(--accent); }
-    .contact-box { background: #0f2521; border: 2px solid var(--green); border-radius: 10px; padding: 22px; margin: 28px 0; }
-    footer { border-top: 1px solid var(--border); padding: 24px 0; color: var(--muted); font-size: 0.95rem; }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    .skip-link { position:absolute; left:-9999px; top:0; background:var(--accent); color:#04101d; padding:10px 16px; font-weight:700; z-index:1000; }
+    .skip-link:focus { left:12px; top:12px; }
+    a { color:var(--accent); }
+    a:focus { outline:3px solid #fde047; outline-offset:2px; }
+    .container { max-width:960px; margin:0 auto; padding:24px 18px; }
+    header { border-bottom:1px solid var(--border); padding:14px 0; }
+    nav { display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between; }
+    .brand { font-size:1.35rem; font-weight:800; color:var(--text); text-decoration:none; }
+    .nav-links { display:flex; flex-wrap:wrap; gap:16px; list-style:none; margin:0; padding:0; }
+    .hero { padding:42px 0 28px; }
+    h1 { font-size:2.2rem; line-height:1.2; margin:0 0 14px; }
+    .lead { font-size:1.12rem; color:var(--muted); max-width:760px; margin-bottom:24px; }
+    .cta-group { display:flex; flex-wrap:wrap; gap:14px; margin:22px 0; }
+    .btn-primary { display:inline-block; background:var(--accent); color:#04101d; padding:14px 24px; border-radius:8px; font-weight:800; text-decoration:none; }
+    .btn-secondary { display:inline-block; background:var(--card); color:var(--text); border:2px solid var(--accent); padding:12px 22px; border-radius:8px; font-weight:700; text-decoration:none; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px; margin:26px 0; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px; }
+    .card h2, .card h3 { margin-top:0; color:var(--accent); }
+    table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--border); margin:18px 0; }
+    th, td { padding:12px 14px; border:1px solid var(--border); text-align:left; }
+    th { background:#17243d; color:var(--accent); }
+    .contact-box { background:#0f2521; border:2px solid var(--green); border-radius:10px; padding:22px; margin:28px 0; }
+    footer { border-top:1px solid var(--border); padding:24px 0; color:var(--muted); font-size:0.95rem; }
   </style>
 </head>
 <body>
@@ -86,119 +45,66 @@
   <header>
     <div class="container">
       <nav aria-label="Primary Navigation">
-        <a class="brand" href="#top">AccessLens</a>
+        <a class="brand" href="https://audiorealm.github.io/">AudioRealm &bull; AccessLens</a>
         <ul class="nav-links">
+          <li><a href="https://audiorealm.github.io/">All Software</a></li>
           <li><a href="#features">Features</a></li>
           <li><a href="#pricing">Trial &amp; Pro</a></li>
-          <li><a href="#article">Story</a></li>
-          <li><a href="#contact">Buy / WhatsApp Support</a></li>
+          <li><a href="#contact">Buy / Support</a></li>
         </ul>
       </nav>
     </div>
   </header>
-
   <main id="main-content" class="container">
     <section id="top" class="hero" aria-labelledby="hero-heading">
-      <h1 id="hero-heading">Test Any Website Like a Real Screen-Reader User</h1>
+      <h1 id="hero-heading">AccessLens — Test Any Website Like a Real Screen-Reader User</h1>
       <p class="lead">
-        <strong>AccessLens</strong> is a fast, zero-install Windows desktop accessibility auditor built by an NVDA screen-reader user.
-        Scan live URLs, hear exactly what <strong>NVDA</strong> reads aloud, copy instant HTML fixes, and export client-ready WCAG audit reports.
+        Built by <strong>AudioRealm</strong>, <strong>AccessLens</strong> is a fast, zero-install Windows desktop accessibility auditor designed with NVDA users.
+        Scan live URLs, hear exactly what <strong>NVDA</strong> reads aloud, copy instant HTML fixes, and export client-ready WCAG reports.
       </p>
       <div class="cta-group">
-        <a class="btn-primary" href="https://github.com/d27632237-code/AccessLens/releases/latest/download/AccessLens.zip">Download AccessLens.zip (Windows v1.0.0 - 17.9 MB)</a>
-        <a class="btn-secondary" href="https://github.com/d27632237-code/AccessLens/releases/tag/v1.0.0">View GitHub Release Notes</a>
-        <a class="btn-secondary" href="https://wa.me/923339922355?text=Hi%20Salman%20Ali%2C%20I%20want%20to%20buy%20an%20AccessLens%20Monthly%20Pro%20License.">WhatsApp Salman Ali (03339922355)</a>
+        <a class="btn-primary" href="https://github.com/audiorealm/AccessLens/releases/latest/download/AccessLens.zip">Download AccessLens.zip (Windows v1.0.0 - 17.9 MB)</a>
+        <a class="btn-secondary" href="https://github.com/audiorealm/AccessLens/releases/tag/v1.0.0">View Release Notes</a>
+        <a class="btn-secondary" href="https://wa.me/923339922355?text=Hi%20Salman%20Ali%2C%20I%20want%20to%20buy%20an%20AccessLens%20Monthly%20Pro%20License.">WhatsApp Support (03339922355)</a>
       </div>
       <p><small>System Requirements: Windows 10 / 11 (64-bit) &bull; Extract <code>AccessLens.zip</code> and run <code>AccessLens.exe</code> directly.</small></p>
     </section>
-
     <section id="features" aria-labelledby="features-heading">
       <h2 id="features-heading">Why Developers &amp; QA Teams Choose AccessLens</h2>
       <div class="grid">
-        <div class="card">
-          <h3>Zero Setup Standalone .EXE</h3>
-          <p>No Python, Node.js, or Chrome extensions required. Share one clean executable across your QA workflow.</p>
-        </div>
-        <div class="card">
-          <h3>NVDA Speech Simulation</h3>
-          <p>Preview exactly how NVDA announces headings, links, buttons, form controls, missing labels, and page language.</p>
-        </div>
-        <div class="card">
-          <h3>Instant HTML Fix Snippets</h3>
-          <p>Review every issue with Up/Down arrow keys, read plain-English explanations, and copy the HTML fix in one click.</p>
-        </div>
-        <div class="card">
-          <h3>100% Keyboard &amp; NVDA Accessible</h3>
-          <p>Designed from the ground up with native NVDA speech feedback, F5 quick scan, audio cues, and accessible focus flow.</p>
-        </div>
+        <div class="card"><h3>Zero Setup Standalone .EXE</h3><p>No Python, Node.js, or Chrome extensions required. Run one standalone executable anywhere.</p></div>
+        <div class="card"><h3>NVDA Speech Simulation</h3><p>Preview exactly how NVDA announces headings, links, buttons, form controls, missing labels, and page language.</p></div>
+        <div class="card"><h3>Instant HTML Fix Snippets</h3><p>Review every issue with Up/Down arrow keys, read plain-English explanations, and copy HTML fixes in one click.</p></div>
+        <div class="card"><h3>100% Keyboard &amp; NVDA Accessible</h3><p>Native NVDA speech feedback, F5 quick scan, audio cues, and clean focus management.</p></div>
       </div>
     </section>
-
     <section id="pricing" aria-labelledby="pricing-heading">
       <h2 id="pricing-heading">Free Trial vs. Pro Monthly License</h2>
       <table>
-        <thead>
-          <tr>
-            <th scope="col">Feature</th>
-            <th scope="col">Free Trial</th>
-            <th scope="col">Pro Monthly License</th>
-          </tr>
-        </thead>
+        <thead><tr><th scope="col">Feature</th><th scope="col">Free Trial</th><th scope="col">Pro Monthly License</th></tr></thead>
         <tbody>
-          <tr>
-            <td>Trial / Duration</td>
-            <td>7 Days or 5 Quick Scans</td>
-            <td>Monthly License (Unlimited Scans)</td>
-          </tr>
-          <tr>
-            <td>Single-Page Quick Audit</td>
-            <td>Included</td>
-            <td>Included (Unlimited)</td>
-          </tr>
-          <tr>
-            <td>Multi-Page Deep Site Crawl (5 / 15 / 30 Pages)</td>
-            <td>Locked</td>
-            <td>Unlocked</td>
-          </tr>
-          <tr>
-            <td>Export Client HTML &amp; Text Reports</td>
-            <td>Locked</td>
-            <td>Unlocked</td>
-          </tr>
-          <tr>
-            <td>NVDA Speech Preview &amp; Copy HTML Fix</td>
-            <td>Included</td>
-            <td>Included</td>
-          </tr>
+          <tr><td>Duration / Limit</td><td>7 Days or 5 Quick Scans</td><td>Monthly License (Unlimited Scans)</td></tr>
+          <tr><td>Single-Page Quick Audit</td><td>Included</td><td>Included (Unlimited)</td></tr>
+          <tr><td>Multi-Page Deep Site Crawl (5 / 15 / 30 Pages)</td><td>Locked</td><td>Unlocked</td></tr>
+          <tr><td>Export Client HTML &amp; Text Reports</td><td>Locked</td><td>Unlocked</td></tr>
+          <tr><td>NVDA Speech Preview &amp; Copy HTML Fix</td><td>Included</td><td>Included</td></tr>
         </tbody>
       </table>
     </section>
-
-    <article id="article" class="card" aria-labelledby="article-heading">
-      <h2 id="article-heading">Why I Built AccessLens (Built With NVDA, Not Just Checklists)</h2>
-      <p>
-        Most automated WCAG tools run inside heavy browser dev panels or SaaS dashboards that are hard for blind testers to navigate—and sighted developers often cannot tell what a screen reader actually announces on broken buttons, unlabeled forms, or skipped headings.
-      </p>
-      <p>
-        AccessLens bridges that gap in one lightweight Windows utility. Enter any URL, press Enter, and get an accessibility score out of 100 alongside a real screen-reader speech simulation and ready-to-use code fixes.
-      </p>
-    </article>
-
     <section id="contact" class="contact-box" aria-labelledby="contact-heading">
       <h2 id="contact-heading">Buy or Renew Pro Monthly License — Direct Support</h2>
-      <p><strong>Developer &amp; Support Contact:</strong> Salman Ali</p>
+      <p><strong>Developer &amp; Support:</strong> Salman Ali (AudioRealm)</p>
       <p><strong>WhatsApp:</strong> <code>03339922355</code> (<code>+92 333 9922355</code>)</p>
       <ol>
-        <li>Download and open <strong>AccessLens.exe</strong>, then open the <strong>Paid &amp; License (Salman Ali)</strong> tab.</li>
-        <li>Click <strong>Copy WhatsApp Info + Device ID</strong> and send your Device ID to <strong>Salman Ali</strong> on WhatsApp (<code>03339922355</code>).</li>
+        <li>Open <strong>AccessLens.exe</strong> and switch to the <strong>Paid &amp; License (Salman Ali)</strong> tab.</li>
+        <li>Copy your <strong>Device ID</strong> and send it on WhatsApp to <strong>03339922355</strong>.</li>
         <li>Paste your Monthly License Key into the app and press <strong>Activate License</strong>.</li>
       </ol>
-      <p><a class="btn-primary" href="https://wa.me/923339922355?text=Assalamualaikum%20Salman%20Ali%2C%20I%20want%20to%20buy%20AccessLens%20Monthly%20Pro%20License.">Message Salman Ali on WhatsApp</a></p>
+      <p><a class="btn-primary" href="https://wa.me/923339922355?text=Assalamualaikum%20Salman%20Ali%2C%20I%20want%20to%20buy%20AccessLens%20Monthly%20Pro%20License.">Message on WhatsApp</a></p>
     </section>
   </main>
-
   <footer class="container">
-    <p>&copy; 2026 AccessLens by Salman Ali (WhatsApp: 03339922355). Closed-source Windows binary distribution via <a href="https://github.com/d27632237-code/AccessLens">GitHub</a>.</p>
+    <p>&copy; 2026 <a href="https://audiorealm.github.io/">AudioRealm</a> &bull; AccessLens by Salman Ali (WhatsApp: 03339922355) &bull; <a href="https://github.com/audiorealm/AccessLens">GitHub Repository</a></p>
   </footer>
 </body>
 </html>
